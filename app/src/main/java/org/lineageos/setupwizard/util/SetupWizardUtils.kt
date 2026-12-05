@@ -40,7 +40,6 @@ import lineageos.providers.LineageSettings
 import org.lineageos.internal.util.DeviceKeysConstants.KEY_MASK_APP_SWITCH
 import org.lineageos.setupwizard.DISABLE_NAV_KEYS
 import org.lineageos.setupwizard.ENABLE_RECOVERY_UPDATE
-import org.lineageos.setupwizard.KEY_SEND_METRICS
 import org.lineageos.setupwizard.LOGV
 import org.lineageos.setupwizard.NAVIGATION_OPTION_KEY
 import org.lineageos.setupwizard.SetupWizardApp
@@ -185,7 +184,6 @@ object SetupWizardUtils {
             Settings.Secure.putInt(contentResolver, Settings.Secure.TV_USER_SETUP_COMPLETE, 1)
         }
 
-        handleEnableMetrics(context)
         handleNavKeys(context)
         handleRecoveryUpdate()
         handleNavigationOption()
@@ -272,17 +270,6 @@ object SetupWizardUtils {
             enabledState,
             DONT_KILL_APP,
         )
-    }
-
-    private fun handleEnableMetrics(context: Context) {
-        val privacyData = SetupWizardApp.settingsBundle
-        if (privacyData.containsKey(KEY_SEND_METRICS)) {
-            LineageSettings.Secure.putInt(
-                context.contentResolver,
-                LineageSettings.Secure.STATS_COLLECTION,
-                if (privacyData.getBoolean(KEY_SEND_METRICS)) 1 else 0,
-            )
-        }
     }
 
     private fun handleNavKeys(context: Context) {
